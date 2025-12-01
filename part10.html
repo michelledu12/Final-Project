@@ -70,6 +70,9 @@ var scoreText;
 let timerText;
 let timeLeft = 60;  // the countdown
 let timer;    // controls the countdown timer
+let starSpawnTimer;   // controls star spawning
+let bombSpawnTimer;   // controls bomb spawning
+
 
 var game = new Phaser.Game(config);
 
@@ -131,7 +134,7 @@ function create ()
 
     // added by me
     // spawns stars
-    this.time.addEvent({
+    starSpawnTimer = this.time.addEvent({
         delay: 700,     // drops a new star every 0.7 seconds
         callback: spawnStar, 
         callbackScope: this,
@@ -149,7 +152,7 @@ function create ()
 
     // added by me:
     // spawn a bomb every 1.5 seconds
-    this.time.addEvent({
+    bombSpawnTimer = this.time.addEvent({
         delay: 1500,          // drops a bomb every 1.5 sec
         callback: spawnBomb,  // calls the function
         callbackScope: this,
@@ -258,6 +261,10 @@ function hitBomb (player, bomb)
 
     timer.remove(false);      // stop the timer when bomb hits player
 
+    starSpawnTimer.remove(false); // stop star spawning
+
+    bombSpawnTimer.remove(false); // stop bomb spawning
+
     // prints 'GAME OVER' text - added by me
     this.add.text(250, 250, 'GAME OVER!', {fontSize: '60px', fill: '#ff0000'});
 
@@ -277,14 +284,18 @@ function updateTimer() {
         this.physics.pause();      // stop the game
         gameOver = true;
 
+        timer.remove(false);   //stop the timer
+        
+        starSpawnTimer.remove(false); // stop star spawning
+        
+        bombSpawnTimer.remove(false); // stop bomb spawning
+
         // show "game over" text in the middle of screen
         this.add.text(250, 250, 'GAME OVER!', {fontSize: '60px', fill: '#ff0000'});
         
         let totalScore = getTotalScore(score);  // get the score
         
         this.add.text(250, 320, 'Total Score: ' + totalScore, {fontSize: '40px', fill: '#000'});
-        
-        timer.remove(false);   //stop the timer
     }
 }
 
